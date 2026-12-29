@@ -1,50 +1,29 @@
-<h1 align="left">Hi, I'm Abhinav</h1>
+# Hi, I'm Abhinav Kumar
 
-<h3 align="left">I build <a href="https://github.com/0xLittleDream/embertail">EmberTail</a>: tests that check whether AI agents keep money correct.</h3>
+I build [EmberTail](https://github.com/0xLittleDream/embertail) to test how AI agents handle money. I focus on payment reliability, spending limits and security in AI infrastructure.
 
-When an AI agent pays, sending the money is the easy part. The hard part is knowing what really happened when the reply gets lost. EmberTail sets up a payment, breaks one thing on purpose (a timeout, a lost reply, a failed send), and then checks the money record independently, instead of trusting what the agent says.
+**If a payment goes through but the reply never arrives, will the agent pay twice?** I simulate the lost reply and check the ledger for a second payment.
 
-<p align="left">
-  <a href="https://embertail.xyz"><img alt="embertail.xyz" src="https://img.shields.io/badge/embertail.xyz-visit-f2591d?style=flat-square"></a>
-  <a href="https://github.com/0xLittleDream/embertail/releases/latest"><img alt="Money Check release" src="https://img.shields.io/github/v/release/0xLittleDream/embertail?style=flat-square&color=f2591d&label=Money%20Check"></a>
-  <a href="https://github.com/0xLittleDream/embertail/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/0xLittleDream/embertail/ci.yml?style=flat-square&label=CI"></a>
-  <a href="https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md"><img alt="Findings" src="https://img.shields.io/badge/findings-fixed%20%26%20credited-2ea043?style=flat-square"></a>
-</p>
+## Selected contributions
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/stats-dark.svg">
-  <img alt="200,000+ money checks run, 9,000+ scenario runs, 30+ projects tested, 25+ confirmed findings; 57 agent scenarios, 14 money rules, 12 projects notified" src="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/stats-light.svg" width="100%">
-</picture>
+| Project | My work |
+| --- | --- |
+| **ClawRouter security** | I reported [a wallet key exposure](https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.312) and an [installer issue](https://github.com/BlockRunAI/ClawRouter/pull/575). Both fixes reference [GHSA-27x5-82hg-xwr6](https://github.com/BlockRunAI/ClawRouter/security/advisories/GHSA-27x5-82hg-xwr6). |
+| **OmniRoute** | I [co-authored a budget fix](https://github.com/cheaper-inference/OmniRoute/commit/1085d959f8beefb6c0fffc6742c9143b36be8392) for metered models whose usage was counted as free when pricing data was missing. |
+| **Franklin** | Our [EmberTail audits](https://github.com/BlockRunAI/Franklin/blob/main/ACKNOWLEDGMENTS.md) identified duplicate payments and invoices marked unpaid while settlement was still uncertain. BlockRun [shipped fixes](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.9) and documented the results of our retests. |
+| **ClawRouter spending limits** | At EmberTail, we showed that concurrent requests could exceed a shared cap. After [BlockRun's fix](https://github.com/BlockRunAI/ClawRouter/pull/440), the same three requests produced one payment and two rejections. |
 
-## Fixed after our reports
+I also proposed [a Python receipt-handling fix for Coinbase AgentKit](https://github.com/coinbase/agentkit/pull/1597) and [documentation changes for Apache APISIX](https://github.com/apache/apisix/pull/14097).
 
-| Project | What we found | Their fix |
-|---|---|---|
-| **[ClawRouter](https://github.com/BlockRunAI/ClawRouter)** (BlockRun) | A per-run spending cap could be beaten by requests running at the same moment, and a paid request whose reply was lost was paid again | [PR #440](https://github.com/BlockRunAI/ClawRouter/pull/440), merged the same day, **credited** |
-| **[Franklin](https://github.com/BlockRunAI/Franklin)** (BlockRun) | An AI agent with a wallet paid the same invoice twice after a lost reply, and recorded paid invoices as "unpaid" | Payment hold moved into code in [3.49.7](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.7); EmberTail **named** in the [3.49.9 notes](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.9) |
-| **[NOFX](https://github.com/NoFxAiOS/nofx)** | One x402 request could produce several redeemable payment authorizations | [PR #1549](https://github.com/NoFxAiOS/nofx/pull/1549), merged the next day |
+## EmberTail Money Check
 
-More findings are with their projects under coordinated disclosure. They are listed in [FINDINGS.md](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md) only once fixed or public.
+[Money Check](https://github.com/0xLittleDream/embertail) runs **57 payment scenarios** against **14 rules** on a simulated ledger. It compares the agent's claims with the actual ledger entries and saves a record you can replay. It runs locally or in GitHub Actions.
 
-## Open-source contributions
+I report security findings privately, retest fixes and [publish corrections](https://github.com/0xLittleDream/embertail/blob/main/ERRATA.md). For example, [Franklin's release notes](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.10) show how we traced a false positive to our own test harness.
 
-- **[coinbase/agentkit](https://github.com/coinbase/agentkit)**:
-  - [PR #1597](https://github.com/coinbase/agentkit/pull/1597): the Python ERC-20 transfer and swap approval now read the integer receipt status, so success and failure are reported correctly.
-  - Reported in [#1558](https://github.com/coinbase/agentkit/issues/1558) and [#1592](https://github.com/coinbase/agentkit/issues/1592).
-- **[apache/apisix](https://github.com/apache/apisix)**: [PR #14097](https://github.com/apache/apisix/pull/14097) documents `cost_expr` examples for each API format in AI rate limiting.
+[Try Money Check](https://github.com/0xLittleDream/embertail#two-minutes-to-a-verdict) · [Scenarios](https://github.com/0xLittleDream/embertail/blob/main/docs/scenarios.md) · [Public findings](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md) · [Source-available licence](https://github.com/0xLittleDream/embertail/blob/main/LICENSE.md)
 
-## Projects
+## Other things I've built
 
-| | |
-|---|---|
-| **[EmberTail Money Check](https://github.com/0xLittleDream/embertail)** | A free, open-source self-test for AI agents that handle money. It runs 57 payment scenarios on a simulated ledger against 14 money rules, keeps replayable evidence, and includes a GitHub Action for CI. |
-| **[Smart Bell System](https://github.com/0xLittleDream/Smart-Bell-Sys)** | An automated school bell on an ESP32. It has a real-time clock schedule, a Wi-Fi timetable editor, an OLED status display and relay switching, and it keeps time through power cuts. |
-| **[PWEnhancer](https://github.com/0xLittleDream/PWEnhancer)** | A Chrome extension for online lectures. It skips silences, tracks study time, predicts how much time is left, and allows faster playback. |
-
-## How I work
-
-- **Report privately first.** I publish only after a fix is available or 90 days have passed.
-- **Reproduce first.** Every finding is reproduced on the project's own published code, with a control run that behaves correctly.
-- **Correct our mistakes in public.** When we get something wrong, we say so: see the [errata](https://github.com/0xLittleDream/embertail/blob/main/ERRATA.md).
-
-<sub>What my projects are built with: TypeScript · Node.js · viem · x402 · Base and Base Sepolia · GitHub Actions · Cloudflare Workers · ESP32 / C++</sub>
+- **[Smart Bell System](https://github.com/0xLittleDream/Smart-Bell-Sys)** runs a school bell schedule offline on an ESP32, with a Wi-Fi timetable editor and an OLED display.
+- **[PWEnhancer](https://github.com/0xLittleDream/PWEnhancer)** is a Chrome extension that skips pauses in lectures, tracks study time and estimates how much time is left at your playback speed.
