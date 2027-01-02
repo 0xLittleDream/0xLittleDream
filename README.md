@@ -5,7 +5,7 @@
 
 # Hi, I'm Abhinav Kumar
 
-I build **[EmberTail](https://github.com/0xLittleDream/embertail)** to test how AI agents handle money. I work on payment reliability, spending limits and security in AI infrastructure.
+I build **[EmberTail](https://github.com/0xLittleDream/embertail)** to test how AI agents handle money. I check whether they pay twice, exceed spending limits or claim a payment succeeded when no money moved.
 
 [![Money Check release](https://img.shields.io/github/v/release/0xLittleDream/embertail?label=Money%20Check&color=f2591d&style=flat-square)](https://github.com/0xLittleDream/embertail/releases/latest)
 [![Continuous integration](https://img.shields.io/github/actions/workflow/status/0xLittleDream/embertail/ci.yml?label=CI&style=flat-square)](https://github.com/0xLittleDream/embertail/actions/workflows/ci.yml)
@@ -19,16 +19,24 @@ I build **[EmberTail](https://github.com/0xLittleDream/embertail)** to test how 
 
 <sub>EmberTail testing figures, October 2026 · [How we counted](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md#by-the-numbers)</sub>
 
-## Security and open source
+## Open-source contributions
 
-| Project | Contribution |
-| --- | --- |
-| **ClawRouter** | I reported a [wallet key exposure](https://github.com/BlockRunAI/ClawRouter/releases/tag/v0.12.312) and an [installer issue](https://github.com/BlockRunAI/ClawRouter/pull/575). Both fixes reference [GHSA-27x5-82hg-xwr6](https://github.com/BlockRunAI/ClawRouter/security/advisories/GHSA-27x5-82hg-xwr6). |
-| **OmniRoute** | I [co-authored a fix](https://github.com/cheaper-inference/OmniRoute/commit/1085d959f8beefb6c0fffc6742c9143b36be8392) for a budget check that counted metered usage as free when a price was missing. |
-| **Coinbase AgentKit** | I [proposed a Python fix](https://github.com/coinbase/agentkit/pull/1597) so agents can distinguish a successful transfer from one that reverted. |
-| **Apache APISIX** | I [proposed documentation changes](https://github.com/apache/apisix/pull/14097) showing how token usage fields differ across AI APIs. |
+| Project | My role | What changed |
+| --- | --- | --- |
+| **Coinbase AgentKit** · Python | [Author · #1597 merged](https://github.com/coinbase/agentkit/pull/1597) | I fixed how AgentKit reports ERC-20 transfers and approvals. It now recognizes [successful Permit2 approvals](https://github.com/coinbase/agentkit/issues/1592) during swaps. |
+| **Coinbase AgentKit** · TypeScript | [Credited reporter](https://github.com/coinbase/agentkit/blob/79db60b0ca6080d1daf98b18a2cb6f4a61077fe4/typescript/.changeset/sent-is-not-failed.md) | I [reproduced a false payment confirmation](https://github.com/coinbase/agentkit/issues/1558) locally and on Base Sepolia. Coinbase merged [another contributor's fix in #1556](https://github.com/coinbase/agentkit/pull/1556). |
+| **OmniRoute** | [Co-author credit](https://github.com/cheaper-inference/OmniRoute/commit/1085d959f8beefb6c0fffc6742c9143b36be8392) | [PR #17162](https://github.com/cheaper-inference/OmniRoute/pull/17162) fixed a budget check that treated metered AI usage as free when a model's price was missing. |
+| **ClawRouter** | [Security reporter](https://github.com/BlockRunAI/ClawRouter/security/advisories/GHSA-27x5-82hg-xwr6) | I reported [wallet key exposure](https://github.com/BlockRunAI/ClawRouter/pull/574) and an [installer issue](https://github.com/BlockRunAI/ClawRouter/pull/575). BlockRun also fixed the [spending cap](https://github.com/BlockRunAI/ClawRouter/pull/440) after an EmberTail report. |
+| **Franklin** | [Payment safety audits](https://github.com/BlockRunAI/Franklin/blob/main/ACKNOWLEDGMENTS.md) | With EmberTail, I tested lost payment replies and retested BlockRun's fixes for duplicate payments and incorrect payment records. |
+| **Apache APISIX** | [Docs author · #14097 open](https://github.com/apache/apisix/pull/14097) | I documented how token counts differ between streaming and non-streaming responses when converting API formats. [One reviewer has approved it](https://github.com/apache/apisix/pull/14097#pullrequestreview-6543601810). |
 
 ## What changed after our reports
+
+### Coinbase AgentKit · False payment confirmations
+
+In my [local test](https://github.com/coinbase/agentkit/issues/1558), AgentKit said it had transferred **100 tokens**. The recipient received **zero**. The transaction had a valid hash, but the receipt showed that it had reverted.
+
+My [Python fix](https://github.com/coinbase/agentkit/commit/fc6626f909e1ee2769f07af9013066b9ff485cdd) distinguishes a successful payment from a failed one. If the receipt lookup fails, the agent gets the transaction hash and a warning to check it before retrying.
 
 ### ClawRouter · Spending limits
 
@@ -67,6 +75,8 @@ Three simultaneous requests each cost 0.008 test tokens against a shared cap of 
 </details>
 
 [Quickstart](https://github.com/0xLittleDream/embertail#two-minutes-to-a-verdict) · [Scenarios](https://github.com/0xLittleDream/embertail/blob/main/docs/scenarios.md) · [Source-available licence](https://github.com/0xLittleDream/embertail/blob/main/LICENSE.md)
+
+Money Check is listed in [Awesome LLMOps](https://github.com/tensorchord/Awesome-LLMOps/pull/1116), [Awesome LLM Security](https://github.com/beyefendi/awesome-llm-security/blob/main/emerging.md) and [Awesome AI Agents](https://github.com/slavakurilyak/awesome-ai-agents/issues/934#issuecomment-7256027924).
 
 ## Other things I've built
 
