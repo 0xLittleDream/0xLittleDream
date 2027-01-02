@@ -7,17 +7,16 @@
 
 I build **[EmberTail](https://github.com/0xLittleDream/embertail)** to test how AI agents handle money. I check whether they pay twice, exceed spending limits or claim a payment succeeded when no money moved.
 
-[![Money Check release](https://img.shields.io/github/v/release/0xLittleDream/embertail?label=Money%20Check&color=f2591d&style=flat-square)](https://github.com/0xLittleDream/embertail/releases/latest)
-[![Continuous integration](https://img.shields.io/github/actions/workflow/status/0xLittleDream/embertail/ci.yml?label=CI&style=flat-square)](https://github.com/0xLittleDream/embertail/actions/workflows/ci.yml)
-[![ClawRouter security advisory](https://img.shields.io/badge/security-advisory-f2591d?label=ClawRouter&style=flat-square)](https://github.com/BlockRunAI/ClawRouter/security/advisories/GHSA-27x5-82hg-xwr6)
-[![Public findings](https://img.shields.io/badge/research-findings-278457?label=Public&style=flat-square)](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md)
+[![Coinbase AgentKit · Python PR 1597 merged](https://img.shields.io/badge/AgentKit-PR%201597%20merged-7048b6?style=flat-square)](https://github.com/coinbase/agentkit/pull/1597)
+[![OmniRoute · credited co-author](https://img.shields.io/badge/OmniRoute-co--author-245eb5?style=flat-square)](https://github.com/cheaper-inference/OmniRoute/commit/1085d959f8beefb6c0fffc6742c9143b36be8392)
+[![ClawRouter · security advisory](https://img.shields.io/badge/ClawRouter-security%20advisory-b84312?style=flat-square)](https://github.com/BlockRunAI/ClawRouter/security/advisories/GHSA-27x5-82hg-xwr6)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/stats-dark.svg">
   <img alt="EmberTail in October 2026. Over 200,000 money checks, 9,000 scenario runs, 30 projects tested and 25 confirmed findings." src="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/stats-light.svg" width="100%">
 </picture>
 
-<sub>EmberTail testing figures, October 2026 · [How we counted](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md#by-the-numbers)</sub>
+<sub>EmberTail testing through 24 October 2026 · [How we counted](https://github.com/0xLittleDream/embertail/blob/main/FINDINGS.md#by-the-numbers)</sub>
 
 ## Open-source contributions
 
@@ -34,13 +33,18 @@ I build **[EmberTail](https://github.com/0xLittleDream/embertail)** to test how 
 
 ### Coinbase AgentKit · False payment confirmations
 
-In my [local test](https://github.com/coinbase/agentkit/issues/1558), AgentKit said it had transferred **100 tokens**. The recipient received **zero**. The transaction had a valid hash, but the receipt showed that it had reverted.
+In my [local test of AgentKit 0.10.4](https://github.com/coinbase/agentkit/issues/1558), the same success message appeared twice. Only one payment reached the recipient.
+
+| Test | AgentKit reported | Receipt | Tokens received |
+| --- | --- | --- | ---: |
+| Normal transfer | Transferred 100 | `success` | **100** |
+| Token paused after signing | Transferred 100 | `reverted` | **0** |
 
 My [Python fix](https://github.com/coinbase/agentkit/commit/fc6626f909e1ee2769f07af9013066b9ff485cdd) distinguishes a successful payment from a failed one. If the receipt lookup fails, the agent gets the transaction hash and a warning to check it before retrying.
 
 ### ClawRouter · Spending limits
 
-Three simultaneous requests each cost 0.008 test tokens against a shared cap of 0.012. Before [BlockRun's fix](https://github.com/BlockRunAI/ClawRouter/pull/440), all three went through. Afterward, one settled and two were rejected.
+With a cap of **0.012 test tokens**, three simultaneous requests spent twice the limit. A retry after a lost reply also exceeded the cap. After [BlockRun's fix](https://github.com/BlockRunAI/ClawRouter/pull/440), only one payment of **0.008** settled in each test.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/clawrouter-before-after-dark.svg">
@@ -49,7 +53,7 @@ Three simultaneous requests each cost 0.008 test tokens against a shared cap of 
 
 ### Franklin · Duplicate payments
 
-**If a payment goes through but the reply never arrives, will the agent pay twice?** We simulated lost replies and checked the ledger. After [BlockRun changed how Franklin handles pending payments](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.7), we reran the audit.
+**If a payment goes through but the reply never arrives, will the agent pay twice?** We checked the ledger across [37 sessions on Franklin 3.49.6](https://github.com/0xLittleDream/embertail/blob/main/docs/case-studies/franklin.md). We repeated the study after [3.49.7 introduced a hold on pending payments](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.7).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0xLittleDream/embertail/main/assets/franklin-before-after-dark.svg">
@@ -59,6 +63,9 @@ Three simultaneous requests each cost 0.008 test tokens against a shared cap of 
 <sub>[BlockRun's acknowledgment](https://github.com/BlockRunAI/Franklin/blob/main/ACKNOWLEDGMENTS.md) · [Retest results](https://github.com/BlockRunAI/Franklin/releases/tag/v3.49.10) · [Our correction to the retest](https://github.com/0xLittleDream/embertail/blob/main/ERRATA.md)</sub>
 
 ## EmberTail Money Check
+
+[![Money Check release](https://img.shields.io/github/v/release/0xLittleDream/embertail?label=Money%20Check&color=f2591d&style=flat-square)](https://github.com/0xLittleDream/embertail/releases/latest)
+[![Continuous integration](https://img.shields.io/github/actions/workflow/status/0xLittleDream/embertail/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/0xLittleDream/embertail/actions/workflows/ci.yml)
 
 [Money Check](https://github.com/0xLittleDream/embertail) runs **57 payment scenarios** against **14 rules** on a simulated ledger. It compares the agent's claims with the ledger and saves evidence you can replay locally or in GitHub Actions.
 
